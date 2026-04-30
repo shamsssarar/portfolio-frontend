@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Palette */
+  --background: #050505; /* Deep, premium charcoal (not pure black) */
+  --foreground: #e5e5e5; /* Crisp off-white for readable text */
+  
+  /* Accents & UI Elements */
+  --muted: #a3a3a3;      /* Sophisticated silver for secondary text */
+  --accent: #ffffff;     /* Stark white for highlights and hover states */
+  --border: #1f1f1f;     /* Barely-there borders for structural clean lines */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* Crucial for a smooth, app-like feel when clicking nav links */
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
