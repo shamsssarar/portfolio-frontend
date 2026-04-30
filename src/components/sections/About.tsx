@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, Variants } from "framer-motion";
 import { Code2, Database, Wrench } from "lucide-react";
 
 const skillCategories = [
@@ -22,28 +23,43 @@ const skillCategories = [
 ];
 
 export default function About() {
-  // Added the explicitly imported 'Variants' type here
+  const sectionRef = useRef(null);
+  
+  // Track scroll for the background parallax effect
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  // The background element will move up substantially (-150px) as you scroll down
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
+
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
   };
 
-  // Added the explicitly imported 'Variants' type here as well
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.6, ease: "easeOut" } 
-    },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
   };
 
   return (
-    <section id="about" className="py-24 px-6 border-t border-border/50">
-      <div className="max-w-6xl mx-auto w-full">
+    <section ref={sectionRef} id="about" className="py-24 px-6 border-t border-border/50 relative overflow-hidden">
+      
+      {/* MASSIVE BACKGROUND PARALLAX ELEMENT */}
+      <motion.div 
+        style={{ y: backgroundY }}
+        className="absolute right-[-10%] top-[20%] text-border opacity-5 pointer-events-none -z-10"
+      >
+        <svg width="800" height="800" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="21" x2="9" y2="9"></line>
+        </svg>
+      </motion.div>
+
+      <div className="max-w-6xl mx-auto w-full relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +88,7 @@ export default function About() {
               Beyond writing code, I founded and actively manage an educational institution, leading a team to teach young minds academics, robotics, and coding. This dual experience bridges the gap between technical execution and business reality. I don't just build features; I understand organizational needs, manage teams, and deliver products that actually scale.
             </motion.p>
             <motion.p variants={itemVariants}>
-              Whether I am designing a complex relational database schema with Prisma, managing institutional operations, or maintaining the strict discipline of my daily fitness and hypertrophy training, my methodology remains the same: analyze, strategize, and execute with consistency.
+              Whether I am designing a complex relational database schema with Prisma, managing institutional operations, or maintaining the strict discipline of my daily fitness training, my methodology remains the same: analyze, strategize, and execute with consistency.
             </motion.p>
           </motion.div>
 
@@ -88,7 +104,7 @@ export default function About() {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="p-6 rounded-xl border border-border bg-[#0a0a0a] hover:border-muted transition-colors duration-300"
+                className="p-6 rounded-xl border border-border bg-[#0a0a0a]/80 backdrop-blur-sm hover:border-muted transition-colors duration-300 shadow-xl"
               >
                 <div className="flex items-center gap-3 mb-4">
                   {category.icon}

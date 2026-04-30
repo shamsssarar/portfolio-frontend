@@ -26,7 +26,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ id: 
   }
 
   return (
-    <main className="min-h-screen pt-32 pb-24 px-6 bg-background">
+    <main className="min-h-screen pt-32 pb-24 px-6 bg-transparent">
       <div className="max-w-4xl mx-auto">
         
         {/* Back Navigation */}

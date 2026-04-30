@@ -28,12 +28,14 @@ export default function Contact() {
       transition: { duration: 0.6, ease: "easeOut" },
     },
   };
+  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
   });
+  
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "error" | null;
@@ -52,18 +54,21 @@ export default function Contact() {
     setSubmitStatus({ type: null, message: "" });
 
     try {
-      const response = await fetch("https://personal-portfolio-backend.vercel.app/api/contact/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        "https://personal-portfolio-backend.vercel.app/api/contact/submit",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        },
+      );
 
       if (response.ok) {
         setSubmitStatus({
           type: "success",
           message: "Protocol successful. Message sent.",
         });
-        setFormData({ name: "", email: "", subject: "", message: "" }); // Clear form
+        setFormData({ name: "", email: "", subject: "", message: "" }); 
       } else {
         setSubmitStatus({
           type: "error",
@@ -83,7 +88,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 px-6 border-t border-border/50 bg-[#050505]"
+      // CHANGED: Removed the backdrop-blur and opaque background. 
+      // Set to transparent with relative positioning.
+      className="py-24 px-6 border-t border-border/50 bg-transparent relative z-10"
     >
       <div className="max-w-6xl mx-auto w-full">
         <motion.div
@@ -116,7 +123,8 @@ export default function Contact() {
               variants={itemVariants}
               className="flex items-start gap-4"
             >
-              <div className="p-3 bg-background border border-border rounded-lg text-foreground">
+              {/* Keeping the icon boxes solid so they pop against the rain */}
+              <div className="p-3 bg-background border border-border rounded-lg text-foreground shadow-lg">
                 <Mail size={24} />
               </div>
               <div>
@@ -136,7 +144,7 @@ export default function Contact() {
               variants={itemVariants}
               className="flex items-start gap-4"
             >
-              <div className="p-3 bg-background border border-border rounded-lg text-foreground">
+              <div className="p-3 bg-background border border-border rounded-lg text-foreground shadow-lg">
                 <Phone size={24} />
               </div>
               <div>
@@ -156,7 +164,7 @@ export default function Contact() {
               variants={itemVariants}
               className="flex items-start gap-4"
             >
-              <div className="p-3 bg-background border border-border rounded-lg text-foreground">
+              <div className="p-3 bg-background border border-border rounded-lg text-foreground shadow-lg">
                 <MessageSquare size={24} />
               </div>
               <div>
@@ -178,11 +186,11 @@ export default function Contact() {
           {/* Right Column: Contact Form */}
           <motion.form
             onSubmit={handleSubmit}
-            variants={itemVariants} // Replace containerVariants with itemVariants here
+            variants={itemVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-4 relative z-20"
           >
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-2">
@@ -199,7 +207,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   placeholder="John Doe"
-                  className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors"
+                  className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors shadow-lg"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -216,7 +224,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   placeholder="john@example.com"
-                  className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors"
+                  className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors shadow-lg"
                 />
               </div>
             </div>
@@ -234,7 +242,7 @@ export default function Contact() {
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder="Remote Full-Stack Opportunity"
-                className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors"
+                className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors shadow-lg"
               />
             </div>
 
@@ -252,7 +260,7 @@ export default function Contact() {
                 required
                 rows={5}
                 placeholder="Hello Shams, I'd like to discuss..."
-                className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors resize-none"
+                className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors resize-none shadow-lg"
               ></textarea>
             </div>
 
@@ -272,7 +280,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group flex items-center justify-center gap-2 w-full py-4 mt-2 bg-foreground text-background font-medium rounded-md hover:bg-muted transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group flex items-center justify-center gap-2 w-full py-4 mt-2 bg-foreground text-background font-medium rounded-md hover:bg-muted transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
               {!isSubmitting && (
