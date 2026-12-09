@@ -4,7 +4,7 @@
 > A highly optimized, serverless personal portfolio showcasing full-stack capabilities, complex database architectures, and premium UI engineering.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-View_Site-0a0a0a?style=for-the-badge&logo=vercel)](https://shamssarar.vercel.app)
-[![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue?style=for-the-badge&logo=typescript)](#)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animated-FF0055?style=for-the-badge&logo=framer)](#)
 
@@ -50,7 +50,7 @@ To run this project locally, ensure you have Node.js installed, then follow thes
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/shamsssarar/portfolio-frontend.git](https://github.com/shamsssarar/portfolio-frontend.git)
+   git clone https://github.com/shamsssarar/portfolio-frontend.git
    cd portfolio-frontend
    ```
 2. **Install dependencies:**
@@ -79,7 +79,7 @@ Environment variables and cross-origin resource sharing (CORS) are strictly conf
 - **LinkedIn:** [Shams Sarar](https://www.linkedin.com/in/shamss-sarar-6652902a7/)
 - **GitHub:** [@shamsssarar](https://github.com/shamsssarar)
 
-#
+---
 
 Designed and engineered by Shams Sarar.
 
