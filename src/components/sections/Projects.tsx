@@ -4,17 +4,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { projectsData, type Project } from "@/lib/projects";
 import { GithubIcon } from "@/components/ui/Icons";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 import {
-  FadeIn,
-  ParallaxCardShell,
-  StaggerGroup,
-} from "@/components/ui/MotionPrimitives";
+  ProjectsDeck,
+  ScrubbedCardSurface,
+} from "@/components/motion/ProjectsDeck";
 
 function FlagshipProjectCard({ project }: { project: Project }) {
   return (
-    <ParallaxCardShell
+    <ScrubbedCardSurface
+      dataAttr="flagship"
       beam
-      className="lg:col-span-12 relative group grid lg:grid-cols-12 rounded-2xl bg-[#0a0a0a] overflow-hidden transition-all duration-500 hover:-translate-y-1 shadow-2xl"
+      className="lg:col-span-12 relative group grid lg:grid-cols-12 rounded-2xl bg-[#0a0a0a] overflow-hidden transition-colors duration-500 shadow-2xl"
       mediaWrapperClassName="lg:col-span-7 min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] w-full border-b lg:border-b-0 lg:border-r border-border relative overflow-hidden bg-[#050505]"
       media={
         <ViewTransition name={`project-media-${project.id}`} share="morph">
@@ -110,7 +111,7 @@ function FlagshipProjectCard({ project }: { project: Project }) {
           </Link>
         </div>
       </div>
-    </ParallaxCardShell>
+    </ScrubbedCardSurface>
   );
 }
 
@@ -124,8 +125,9 @@ function BentoProjectCard({
   spanClassName: string;
 }) {
   return (
-    <ParallaxCardShell
-      className={`${spanClassName} relative group flex flex-col justify-between rounded-2xl border border-border bg-[#0a0a0a] overflow-hidden hover:border-muted/60 transition-all duration-500 hover:-translate-y-1.5 shadow-xl`}
+    <ScrubbedCardSurface
+      dataAttr="secondary"
+      className={`${spanClassName} relative group flex flex-col justify-between rounded-2xl border border-border bg-[#0a0a0a] overflow-hidden hover:border-muted/60 transition-colors duration-500 shadow-xl`}
       mediaWrapperClassName="h-56 sm:h-60 w-full border-b border-border relative overflow-hidden bg-[#050505]"
       media={
         <ViewTransition name={`project-media-${project.id}`} share="morph">
@@ -206,7 +208,7 @@ function BentoProjectCard({
           />
         </Link>
       </div>
-    </ParallaxCardShell>
+    </ScrubbedCardSurface>
   );
 }
 
@@ -219,11 +221,11 @@ export default function Projects() {
       className="py-24 px-6 border-t border-border/50 relative z-10 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto w-full">
-        <FadeIn className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <FadeIn className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="w-full">
             <div className="flex items-center gap-4 mb-4">
               <span className="text-xs font-mono tracking-[0.2em] uppercase text-muted shrink-0">
-                02 // Systems &amp; Execution
+                03 // Systems &amp; Execution
               </span>
               <div
                 aria-hidden="true"
@@ -241,20 +243,22 @@ export default function Projects() {
           </div>
         </FadeIn>
 
-        <StaggerGroup className="relative grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {flagshipProject && (
-            <FlagshipProjectCard project={flagshipProject} />
-          )}
+        <ProjectsDeck>
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {flagshipProject && (
+              <FlagshipProjectCard project={flagshipProject} />
+            )}
 
-          {secondaryProjects.map((project, idx) => (
-            <BentoProjectCard
-              key={project.id}
-              project={project}
-              indexLabel={`0${idx + 2} // Production Architecture`}
-              spanClassName={idx === 0 ? "lg:col-span-7" : "lg:col-span-5"}
-            />
-          ))}
-        </StaggerGroup>
+            {secondaryProjects.map((project, idx) => (
+              <BentoProjectCard
+                key={project.id}
+                project={project}
+                indexLabel={`0${idx + 2} // Production Architecture`}
+                spanClassName={idx === 0 ? "lg:col-span-7" : "lg:col-span-5"}
+              />
+            ))}
+          </div>
+        </ProjectsDeck>
       </div>
     </section>
   );

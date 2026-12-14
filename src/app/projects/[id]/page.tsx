@@ -11,6 +11,7 @@ import {
   Target,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 import { getProjectById, projectsData } from "@/lib/projects";
 import { siteConfig } from "@/lib/site-config";
@@ -108,22 +109,26 @@ export default async function ProjectDetail({
           </p>
 
           <div className="flex flex-wrap gap-4">
-            <a
-              href={project.githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#0a0a0a] border border-border rounded-md text-foreground hover:border-muted transition-colors"
-            >
-              <GithubIcon size={20} /> Repository
-            </a>
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 bg-foreground text-background font-medium rounded-md hover:bg-muted transition-colors"
-            >
-              <ExternalLink size={18} /> Live Deployment
-            </a>
+            <Magnetic strength={0.2}>
+              <a
+                href={project.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-2.5 bg-[#0a0a0a] border border-border rounded-md text-foreground hover:border-muted transition-colors"
+              >
+                <GithubIcon size={20} /> Repository
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.2}>
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-2.5 bg-foreground text-background font-medium rounded-md hover:bg-muted transition-colors"
+              >
+                <ExternalLink size={18} /> Live Deployment
+              </a>
+            </Magnetic>
           </div>
         </div>
 

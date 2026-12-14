@@ -1,22 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/Icons";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { siteConfig } from "@/lib/site-config";
 
 const navLinks = [
-  { name: "About", href: "/#about" },
-  { name: "Skills", href: "/#skills" },
-  { name: "Projects", href: "/#projects" },
-  { name: "Contact", href: "/#contact" },
-];
+  { id: "about", name: "About", href: "/#about" },
+  { id: "skills", name: "Skills", href: "/#skills" },
+  { id: "experience", name: "Experience", href: "/#experience" },
+  { id: "projects", name: "Projects", href: "/#projects" },
+  { id: "contact", name: "Contact", href: "/#contact" },
+] as const;
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -29,6 +34,46 @@ export default function Navbar() {
     setIsHidden((prev) => (prev !== shouldHide ? shouldHide : prev));
   });
 
+  useEffect(() => {
+    if (pathname.startsWith("/projects")) {
+      return;
+    }
+
+    const computeActiveSection = () => {
+      if (window.scrollY < 260) {
+        setActiveSection((prev) => (prev !== "" ? "" : prev));
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.38;
+      let matched = "";
+
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          matched = link.id;
+        }
+      }
+
+      setActiveSection((prev) => (prev !== matched ? matched : prev));
+    };
+
+    computeActiveSection();
+    window.addEventListener("scroll", computeActiveSection, { passive: true });
+    window.addEventListener("resize", computeActiveSection, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", computeActiveSection);
+      window.removeEventListener("resize", computeActiveSection);
+    };
+  }, [pathname]);
+
+  const resolvedActive = pathname.startsWith("/projects")
+    ? "projects"
+    : activeSection;
+
   return (
     <motion.div
       variants={{
@@ -40,7 +85,7 @@ export default function Navbar() {
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className="fixed top-6 inset-x-0 z-50 flex justify-center px-4"
     >
-      <nav className="w-full max-w-5xl rounded-2xl md:rounded-full border border-border/50 bg-[#050505]/80 backdrop-blur-md shadow-2xl">
+      <nav className="w-full max-w-5xl rounded-2xl md:rounded-full border border-border/60 bg-[#050505]/85 backdrop-blur-md shadow-2xl">
         <div className="px-6 h-16 flex items-center justify-between">
           {/* Brand/Logo */}
           <Link href="/" className="flex items-center group">
@@ -51,31 +96,57 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-muted hover:text-foreground transition-colors duration-300"
+          {/* Desktop Navigation with Active Scroll-Spy Pill */}
+          <div className="hidden md:flex items-center gap-2">
+            <div className="flex items-center gap-1 mr-4">
+              {navLinks.map((link) => {
+                const isActive = resolvedActive === link.id;
+                return (
+                  <Link
+                    key={link.id}
+                    href={link.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-300 ${
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-nav-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/15 -z-10"
+                      />
+                    )}
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <Magnetic strength={0.2}>
+              <a
+                href={siteConfig.resumePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-5 py-2 text-sm font-medium bg-foreground text-background rounded-full hover:bg-muted transition-colors duration-300"
               >
-                {link.name}
-              </Link>
-            ))}
-            <a
-              href={siteConfig.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2 text-sm font-medium bg-foreground text-background rounded-full hover:scale-105 transition-transform duration-300"
-            >
-              View Resume
-            </a>
+                View Resume
+              </a>
+            </Magnetic>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={isOpen}
             className="md:hidden text-muted hover:text-foreground transition-colors"
             onClick={() => setIsOpen((prev) => !prev)}
@@ -89,18 +160,25 @@ export default function Navbar() {
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            className="md:hidden border-t border-border/50 bg-transparent px-6 py-4 flex flex-col gap-4 rounded-b-2xl overflow-hidden"
+            className="md:hidden border-t border-border/50 bg-transparent px-6 py-4 flex flex-col gap-3 rounded-b-2xl overflow-hidden"
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-muted hover:text-foreground transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = resolvedActive === link.id;
+              return (
+                <Link
+                  key={link.id}
+                  href={link.href}
+                  className={`text-sm font-medium py-1 transition-colors ${
+                    isActive
+                      ? "text-foreground"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
             <a
               href={siteConfig.resumePath}
               target="_blank"

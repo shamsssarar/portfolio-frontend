@@ -141,7 +141,7 @@ export default function Contact() {
         >
           <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
             <span className="text-xs font-mono tracking-[0.2em] uppercase text-muted shrink-0">
-              03 // Communication Channel
+              04 // Communication Channel
             </span>
             <div
               aria-hidden="true"
