@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MatrixRain from "@/components/ui/MatrixRain";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { ResumeViewerModal } from "@/components/ui/RecruiterActions";
 import { siteConfig } from "@/lib/site-config";
 
 const geistSans = Geist({
@@ -116,6 +118,10 @@ export default function RootLayout({
         <div className="relative z-10 flex-grow">{children}</div>
 
         <Footer />
+
+        {/* Global Interactive Developer Overlays */}
+        <CommandPalette />
+        <ResumeViewerModal />
       </body>
     </html>
   );

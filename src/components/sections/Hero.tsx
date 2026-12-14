@@ -4,6 +4,7 @@ import Link from "next/link";
 import profileImage from "../../../public/profile.webp";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { CopyEmailButton } from "@/components/ui/RecruiterActions";
 import { TypewriterText } from "@/components/ui/MotionPrimitives";
 import { HeroChoreography } from "@/components/motion/HeroChoreography";
 import { siteConfig } from "@/lib/site-config";
@@ -94,6 +95,7 @@ export default function Hero() {
                     />
                   </Link>
                 </Magnetic>
+                <CopyEmailButton />
               </div>
 
               <div

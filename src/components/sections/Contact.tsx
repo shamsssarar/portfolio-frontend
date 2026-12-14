@@ -10,6 +10,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useState } from "react";
+import { CopyEmailButton } from "@/components/ui/RecruiterActions";
 import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 import { siteConfig } from "@/lib/site-config";
 
@@ -178,12 +179,15 @@ export default function Contact() {
                 <h3 className="text-lg font-medium text-foreground mb-1">
                   Email
                 </h3>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-muted hover:text-accent transition-colors break-all"
-                >
-                  {siteConfig.email}
-                </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="text-muted hover:text-accent transition-colors break-all"
+                  >
+                    {siteConfig.email}
+                  </a>
+                  <CopyEmailButton variant="inline" />
+                </div>
               </div>
             </motion.div>
 

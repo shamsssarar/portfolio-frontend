@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { projectsData, type Project } from "@/lib/projects";
 import { GithubIcon } from "@/components/ui/Icons";
+import { DeploymentStatusBadge } from "@/components/ui/DeploymentStatusBadge";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import {
   ProjectsDeck,
@@ -39,11 +40,14 @@ function FlagshipProjectCard({ project }: { project: Project }) {
     >
       <div className="lg:col-span-5 p-7 md:p-8 flex flex-col justify-between bg-[#0a0a0a] z-20 relative">
         <div>
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <span className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border border-border bg-background text-muted">
-              <span className="w-1.5 h-1.5 rounded-full bg-foreground" />
-              01 // Flagship System
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border border-border bg-background text-muted">
+                <span className="w-1.5 h-1.5 rounded-full bg-foreground" />
+                01 // Flagship System
+              </span>
+              <DeploymentStatusBadge projectId={project.id} />
+            </div>
 
             <div className="flex gap-3 shrink-0">
               <a
@@ -150,10 +154,13 @@ function BentoProjectCard({
       }
     >
       <div className="p-6 md:p-7 flex flex-col flex-grow bg-[#0a0a0a] z-20 relative">
-        <div className="flex justify-between items-center gap-3 mb-3">
-          <span className="text-[11px] font-mono tracking-[0.18em] uppercase text-muted/80">
-            {indexLabel}
-          </span>
+        <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono tracking-[0.18em] uppercase text-muted/80">
+              {indexLabel}
+            </span>
+            <DeploymentStatusBadge projectId={project.id} />
+          </div>
           <div className="flex gap-3 shrink-0">
             <a
               href={project.githubLink}

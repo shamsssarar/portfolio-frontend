@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/Icons";
+import { triggerCommandPalette } from "@/components/ui/CommandPalette";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { triggerResumeModal } from "@/components/ui/RecruiterActions";
 import { siteConfig } from "@/lib/site-config";
 
 const navLinks = [
@@ -129,30 +131,48 @@ export default function Navbar() {
               })}
             </div>
 
+            <button
+              type="button"
+              onClick={triggerCommandPalette}
+              aria-label="Open command palette (Ctrl+K or Cmd+K)"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 mr-1 rounded-full border border-border bg-[#0a0a0a] text-xs font-mono text-muted hover:text-foreground hover:border-muted transition-colors"
+            >
+              <span>⌘K</span>
+            </button>
+
             <Magnetic strength={0.2}>
-              <a
-                href={siteConfig.resumePath}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={triggerResumeModal}
                 className="inline-block px-5 py-2 text-sm font-medium bg-foreground text-background rounded-full hover:bg-muted transition-colors duration-300"
               >
-                View Resume
-              </a>
+                Preview Resume
+              </button>
             </Magnetic>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            aria-label={
-              isOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            aria-expanded={isOpen}
-            className="md:hidden text-muted hover:text-foreground transition-colors"
-            onClick={() => setIsOpen((prev) => !prev)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile Actions & Menu Toggle */}
+          <div className="flex md:hidden items-center gap-2.5">
+            <button
+              type="button"
+              onClick={triggerCommandPalette}
+              aria-label="Open command palette"
+              className="px-2.5 py-1 rounded-md border border-border bg-[#0a0a0a] text-xs font-mono text-muted hover:text-foreground"
+            >
+              ⌘K
+            </button>
+            <button
+              type="button"
+              aria-label={
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              aria-expanded={isOpen}
+              className="text-muted hover:text-foreground transition-colors"
+              onClick={() => setIsOpen((prev) => !prev)}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation Dropdown */}
@@ -179,15 +199,16 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <a
-              href={siteConfig.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                triggerResumeModal();
+              }}
               className="mt-2 w-full text-center py-3 text-sm font-medium bg-foreground text-background rounded-xl"
             >
-              View Resume
-            </a>
+              Preview Resume
+            </button>
           </motion.div>
         )}
       </nav>
