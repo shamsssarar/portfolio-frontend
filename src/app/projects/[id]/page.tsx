@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import {
   Target,
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
+import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 import { getProjectById, projectsData } from "@/lib/projects";
 import { siteConfig } from "@/lib/site-config";
 
@@ -87,9 +89,20 @@ export default async function ProjectDetail({
 
         {/* Header Section */}
         <div className="border-b border-border pb-10 mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6">
-            {project.title}
-          </h1>
+          <div className="flex items-center gap-4 mb-4">
+            <span className="text-xs font-mono tracking-[0.2em] uppercase text-muted shrink-0">
+              Case Study // System Architecture
+            </span>
+            <div
+              aria-hidden="true"
+              className="h-px flex-grow max-w-xs bg-gradient-to-r from-muted/60 via-border to-transparent telemetry-rule"
+            />
+          </div>
+          <ViewTransition name={`project-title-${project.id}`} share="morph">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-6 w-fit">
+              {project.title}
+            </h1>
+          </ViewTransition>
           <p className="text-lg text-muted leading-relaxed mb-8">
             {project.tagline}
           </p>
@@ -115,17 +128,19 @@ export default async function ProjectDetail({
         </div>
 
         {/* Visual Architecture / Application Preview */}
-        <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-border bg-[#0a0a0a] mb-12 shadow-2xl">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            priority
-            placeholder="blur"
-            sizes="(max-width: 896px) 100vw, 896px"
-            className="object-cover"
-          />
-        </div>
+        <ViewTransition name={`project-media-${project.id}`} share="morph">
+          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-border bg-[#0a0a0a] mb-12 shadow-2xl">
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              priority
+              placeholder="blur"
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
+        </ViewTransition>
 
         {/* Content Grid */}
         <div className="grid md:grid-cols-3 gap-12">
@@ -159,11 +174,14 @@ export default async function ProjectDetail({
 
           {/* Sidebar (Right) */}
           <div className="md:col-span-1">
-            <div className="p-6 bg-[#0a0a0a] border border-border rounded-xl sticky top-28">
-              <h3 className="text-sm font-mono tracking-wider text-muted uppercase mb-4">
+            <SpotlightSurface
+              beam
+              className="p-6 bg-[#0a0a0a] border border-border rounded-xl sticky top-28"
+            >
+              <h3 className="text-sm font-mono tracking-wider text-muted uppercase mb-4 relative z-20">
                 Tech Stack
               </h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 relative z-20">
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
@@ -173,7 +191,7 @@ export default async function ProjectDetail({
                   </span>
                 ))}
               </div>
-            </div>
+            </SpotlightSurface>
           </div>
         </div>
       </div>

@@ -92,7 +92,24 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
 
+        {/* Layered Atmospheric Environment: Blueprint Grid + Vignetted Matrix + Matte Film Grain */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none bg-blueprint-grid"
+        />
+
         <MatrixRain />
+
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[1] pointer-events-none opacity-[0.024] bg-noise-grain"
+        />
+
+        {/* Compositor-Driven Top Reading Progress Laser */}
+        <div
+          aria-hidden="true"
+          className="fixed top-0 inset-x-0 h-[2px] z-[60] pointer-events-none scroll-progress-laser"
+        />
 
         <Navbar />
 

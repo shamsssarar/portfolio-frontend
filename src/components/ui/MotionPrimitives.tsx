@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform, type Variants } from "framer-motion";
 
 interface FadeInProps {
@@ -145,10 +145,14 @@ export function ParallaxLayer({
 
 export function ParallaxCardShell({
   media,
+  mediaWrapperClassName = "h-48 w-full border-b border-border relative overflow-hidden bg-[#050505]",
+  beam = false,
   children,
-  className,
+  className = "",
 }: {
   media: ReactNode;
+  mediaWrapperClassName?: string;
+  beam?: boolean;
   children: ReactNode;
   className?: string;
 }) {
@@ -157,23 +161,97 @@ export function ParallaxCardShell({
     target: cardRef,
     offset: ["start end", "end start"],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty(
+      "--spotlight-x",
+      `${event.clientX - rect.left}px`,
+    );
+    event.currentTarget.style.setProperty(
+      "--spotlight-y",
+      `${event.clientY - rect.top}px`,
+    );
+  };
 
   return (
     <motion.article
       ref={cardRef}
+      onPointerMove={handlePointerMove}
       variants={staggerItemVariants}
-      className={className}
+      className={`spotlight-card ${beam ? "conic-border-beam" : ""} ${className}`.trim()}
     >
-      <div className="h-48 w-full border-b border-border relative overflow-hidden bg-[#050505]">
+      <div className={mediaWrapperClassName}>
         <motion.div
           style={{ y: imageY }}
-          className="absolute inset-x-0 -top-[20%] -bottom-[20%] w-full"
+          className="absolute inset-x-0 -top-[16%] -bottom-[16%] w-full"
         >
           {media}
         </motion.div>
       </div>
       {children}
     </motion.article>
+  );
+}
+
+export function TypewriterText({
+  text,
+  startDelayMs = 450,
+  charIntervalMs = 45,
+  className,
+}: {
+  text: string;
+  startDelayMs?: number;
+  charIntervalMs?: number;
+  className?: string;
+}) {
+  const [charCount, setCharCount] = useState(0);
+  const [showCursor, setShowCursor] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const immediateTimer = setTimeout(() => {
+        setCharCount(text.length);
+        setShowCursor(false);
+      }, 0);
+      return () => clearTimeout(immediateTimer);
+    }
+
+    let intervalId: ReturnType<typeof setInterval> | null = null;
+    let hideCursorTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const startTimer = setTimeout(() => {
+      let current = 0;
+      intervalId = setInterval(() => {
+        current += 1;
+        setCharCount(current);
+
+        if (current >= text.length) {
+          if (intervalId) clearInterval(intervalId);
+          hideCursorTimer = setTimeout(() => {
+            setShowCursor(false);
+          }, 200);
+        }
+      }, charIntervalMs);
+    }, startDelayMs);
+
+    return () => {
+      clearTimeout(startTimer);
+      if (intervalId) clearInterval(intervalId);
+      if (hideCursorTimer) clearTimeout(hideCursorTimer);
+    };
+  }, [text, startDelayMs, charIntervalMs]);
+
+  return (
+    <span className={className}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className="inline-flex items-center flex-wrap">
+        <span>{text.slice(0, charCount)}</span>
+        {showCursor && (
+          <span className="inline-block w-[3px] h-[24px] md:h-[30px] bg-muted ml-1" />
+        )}
+      </span>
+    </span>
   );
 }

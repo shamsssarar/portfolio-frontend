@@ -10,6 +10,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { useState } from "react";
+import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 import { siteConfig } from "@/lib/site-config";
 
 const containerVariants: Variants = {
@@ -138,6 +139,15 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="mb-16 text-center md:text-left"
         >
+          <div className="flex items-center justify-center md:justify-start gap-4 mb-4">
+            <span className="text-xs font-mono tracking-[0.2em] uppercase text-muted shrink-0">
+              03 // Communication Channel
+            </span>
+            <div
+              aria-hidden="true"
+              className="hidden sm:block h-px flex-grow max-w-xs bg-gradient-to-r from-muted/60 via-border to-transparent telemetry-rule"
+            />
+          </div>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
             Initiate Protocol<span className="text-muted">.</span>
           </h2>
@@ -221,14 +231,18 @@ export default function Contact() {
           </motion.div>
 
           {/* Right Column: Contact Form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="flex flex-col gap-4 relative z-20"
+          <SpotlightSurface
+            beam
+            className="p-6 md:p-8 rounded-2xl bg-[#0a0a0a]/90 shadow-2xl"
           >
+            <motion.form
+              onSubmit={handleSubmit}
+              variants={itemVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              className="flex flex-col gap-4 relative z-20"
+            >
             {/* Hidden Honeypot Trap */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
@@ -359,7 +373,8 @@ export default function Contact() {
                 />
               )}
             </button>
-          </motion.form>
+            </motion.form>
+          </SpotlightSurface>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/ui/MotionPrimitives";
+import { SpotlightSurface } from "@/components/ui/SpotlightSurface";
 
 const skillCategories = [
   {
@@ -53,6 +54,15 @@ export default function About() {
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
         <FadeIn className="mb-16">
+          <div className="flex items-center gap-4 mb-4">
+            <span className="text-xs font-mono tracking-[0.2em] uppercase text-muted shrink-0">
+              01 // Logic &amp; Foundation
+            </span>
+            <div
+              aria-hidden="true"
+              className="h-px flex-grow max-w-xs bg-gradient-to-r from-muted/60 via-border to-transparent telemetry-rule"
+            />
+          </div>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
             The Architecture of Logic<span className="text-muted">.</span>
           </h2>
@@ -93,27 +103,29 @@ export default function About() {
           {/* Right Column: Skills Grid (Targeted by /#skills) */}
           <div id="skills" className="scroll-mt-28">
             <StaggerGroup className="flex flex-col gap-6">
-              {skillCategories.map((category) => (
-                <StaggerItem
-                  key={category.title}
-                  className="p-6 rounded-xl border border-border bg-[#0a0a0a]/80 backdrop-blur-sm hover:border-muted transition-colors duration-300 shadow-xl"
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    {category.icon}
-                    <h3 className="text-lg font-medium text-foreground">
-                      {category.title}
-                    </h3>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {category.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-3 py-1 text-sm font-medium bg-background border border-border rounded-full text-muted hover:text-foreground hover:border-muted transition-colors duration-300 cursor-default"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+              {skillCategories.map((category, index) => (
+                <StaggerItem key={category.title}>
+                  <SpotlightSurface
+                    beam={index === 0}
+                    className="p-6 rounded-xl border border-border bg-[#0a0a0a]/90 backdrop-blur-sm transition-colors duration-300 shadow-xl"
+                  >
+                    <div className="flex items-center gap-3 mb-4 relative z-20">
+                      {category.icon}
+                      <h3 className="text-lg font-medium text-foreground">
+                        {category.title}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2 relative z-20">
+                      {category.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1 text-sm font-medium bg-background border border-border rounded-full text-muted hover:text-foreground hover:border-muted transition-colors duration-300 cursor-default"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightSurface>
                 </StaggerItem>
               ))}
             </StaggerGroup>

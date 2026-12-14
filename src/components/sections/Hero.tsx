@@ -3,7 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import profileImage from "../../../public/profile.webp";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
-import { FadeIn, StaggerGroup, StaggerItem } from "@/components/ui/MotionPrimitives";
+import {
+  FadeIn,
+  StaggerGroup,
+  StaggerItem,
+  TypewriterText,
+} from "@/components/ui/MotionPrimitives";
 import { siteConfig } from "@/lib/site-config";
 
 export default function Hero() {
@@ -35,12 +40,8 @@ export default function Hero() {
             </StaggerItem>
 
             <StaggerItem>
-              <h2 className="text-2xl md:text-3xl font-medium text-muted mt-3 flex items-center">
-                <span>{siteConfig.role}</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-[3px] h-[24px] md:h-[30px] bg-muted ml-1.5 animate-cursor-blink"
-                />
+              <h2 className="text-2xl md:text-3xl font-medium text-muted mt-3 min-h-[2rem] md:min-h-[2.25rem] flex items-center">
+                <TypewriterText text={siteConfig.role} />
               </h2>
             </StaggerItem>
           </div>
@@ -112,16 +113,51 @@ export default function Hero() {
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-border to-transparent rounded-full blur-3xl opacity-20 pointer-events-none" />
 
-          <div className="relative w-72 h-72 md:w-[390px] md:h-[465px] rounded-full md:rounded-2xl overflow-hidden border border-border bg-[#0a0a0a] z-10 flex items-center justify-center md:grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
-            <Image
-              src={profileImage}
-              alt={`${siteConfig.name} — ${siteConfig.role}`}
-              fill
-              priority
-              placeholder="blur"
-              sizes="(max-width: 768px) 288px, 390px"
-              className="object-cover object-top bg-transparent"
+          {/* Outer Precision Reticle Frame */}
+          <div className="relative p-3 md:p-4">
+            {/* Corner Crop Marks */}
+            <span
+              aria-hidden="true"
+              className="hidden md:block absolute top-0 left-0 w-5 h-5 border-t border-l border-muted/60 pointer-events-none"
             />
+            <span
+              aria-hidden="true"
+              className="hidden md:block absolute top-0 right-0 w-5 h-5 border-t border-r border-muted/40 pointer-events-none"
+            />
+            <span
+              aria-hidden="true"
+              className="hidden md:block absolute bottom-0 left-0 w-5 h-5 border-b border-l border-muted/40 pointer-events-none"
+            />
+            <span
+              aria-hidden="true"
+              className="hidden md:block absolute bottom-0 right-0 w-5 h-5 border-b border-r border-muted/60 pointer-events-none"
+            />
+
+            {/* Technical Spec Coordinate Tag */}
+            <div
+              aria-hidden="true"
+              className="hidden md:flex items-center justify-between text-[10px] font-mono tracking-[0.2em] uppercase text-muted/70 mb-2 px-1"
+            >
+              <span>SYS.ARCH // BSc MATH</span>
+              <span>UTC+6 // REMOTE</span>
+            </div>
+
+            <div className="relative w-72 h-72 md:w-[380px] md:h-[455px] rounded-full md:rounded-none clip-architectural-chamfer overflow-hidden border border-border bg-[#0a0a0a] z-10 flex items-center justify-center md:grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
+              <Image
+                src={profileImage}
+                alt={`${siteConfig.name} — ${siteConfig.role}`}
+                fill
+                priority
+                placeholder="blur"
+                sizes="(max-width: 768px) 288px, 380px"
+                className="object-cover object-top bg-transparent"
+              />
+              {/* Subtle inner chamfer border highlight */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none"
+              />
+            </div>
           </div>
         </FadeIn>
       </div>

@@ -141,7 +141,7 @@ export default function MatrixRain() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-0 h-full w-full pointer-events-none opacity-40"
+      className="fixed inset-0 z-0 h-full w-full pointer-events-none opacity-40 mask-matrix-vignette"
     />
   );
 }
