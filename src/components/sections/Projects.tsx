@@ -8,81 +8,121 @@ import { DeploymentStatusBadge } from "@/components/ui/DeploymentStatusBadge";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import {
   ProjectsDeck,
-  ScrubbedCardSurface,
+  CarouselCardSurface,
 } from "@/components/motion/ProjectsDeck";
 
-function FlagshipProjectCard({ project }: { project: Project }) {
+function ProjectStageCard({
+  project,
+  index,
+}: {
+  project: Project;
+  index: number;
+}) {
+  const indexNum = String(index + 1).padStart(2, "0");
+  const indexLabel = `${indexNum} // ${
+    index === 0 ? "Flagship System" : "Production Architecture"
+  }`;
+
+  const displayHost = project.liveLink
+    ? project.liveLink.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `${project.id}.app`;
+
   return (
-    <ScrubbedCardSurface
-      dataAttr="flagship"
-      beam
-      className="lg:col-span-12 relative group grid lg:grid-cols-12 rounded-2xl bg-surface overflow-hidden transition-colors duration-500 shadow-xl"
-      mediaWrapperClassName="lg:col-span-7 min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] w-full border-b lg:border-b-0 lg:border-r border-border relative overflow-hidden bg-surface-sunken"
+    <CarouselCardSurface
+      href={`/projects/${project.id}`}
+      title={project.title}
       media={
-        <ViewTransition name={`project-media-${project.id}`} share="morph">
-          <Link
-            href={`/projects/${project.id}`}
-            aria-label={`Inspect ${project.title} architecture`}
-            className="block relative h-full w-full"
-          >
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              placeholder="blur"
-              className="object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
-              sizes="(max-width: 1024px) 100vw, 660px"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-surface/75 opacity-75 group-hover:opacity-25 transition-opacity duration-500" />
-          </Link>
-        </ViewTransition>
+        <div className="flex flex-col h-full w-full bg-surface-sunken">
+          {/* Sleek Browser / System Viewport Chrome */}
+          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-border/80 dark:border-white/10 bg-background/90 backdrop-blur-sm shrink-0 z-10">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-foreground/20 group-hover:bg-rose-400/80 transition-colors duration-300" />
+              <span className="h-2 w-2 rounded-full bg-foreground/20 group-hover:bg-amber-400/80 transition-colors duration-300" />
+              <span className="h-2 w-2 rounded-full bg-foreground/20 group-hover:bg-emerald-400/80 transition-colors duration-300" />
+            </div>
+            <span className="text-[10px] font-mono text-muted/80 truncate max-w-[180px] px-2 py-0.5 rounded bg-surface border border-border/60">
+              {displayHost}
+            </span>
+            <span className="text-[10px] font-mono text-muted/50 tabular-nums">
+              {indexNum}
+            </span>
+          </div>
+
+          {/* Framed Screenshot with Dark-Mode Tone Balancing */}
+          <ViewTransition name={`project-media-${project.id}`} share="morph">
+            <div className="relative flex-1 w-full overflow-hidden">
+              <Image
+                src={project.image}
+                alt={project.imageAlt}
+                fill
+                placeholder="blur"
+                className="object-cover object-top group-hover:object-[50%_22%] opacity-92 dark:brightness-[0.84] dark:contrast-[1.06] group-hover:opacity-100 group-hover:dark:brightness-95 group-hover:scale-[1.03] transition-[transform,opacity,filter,object-position] duration-1000 ease-out"
+                sizes="(max-width: 1024px) 100vw, 420px"
+              />
+              {/* Soft architectural vignette so bright edges blend smoothly into the card */}
+              <div className="absolute inset-0 bg-gradient-to-t from-surface/75 via-transparent to-black/10 opacity-85 group-hover:opacity-45 transition-opacity duration-500" />
+              <div className="hidden lg:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-surface/80 to-transparent" />
+            </div>
+          </ViewTransition>
+        </div>
       }
     >
-      <div className="lg:col-span-5 p-7 md:p-8 flex flex-col justify-between bg-surface z-20 relative">
+      <div className="lg:col-span-6 p-6 md:p-7 flex flex-col justify-between bg-surface relative overflow-hidden">
+        {/* Faint architectural index watermark in the corner */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-5 -right-2 text-[110px] font-mono font-bold leading-none text-foreground/[0.025] dark:text-white/[0.03] group-hover:text-foreground/[0.05] dark:group-hover:text-white/[0.055] transition-colors duration-500"
+        >
+          {indexNum}
+        </span>
+
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          {/* Top Metadata Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border border-border bg-background text-muted">
-                <span className="w-1.5 h-1.5 rounded-full bg-foreground" />
-                01 // Flagship System
+              <span className="inline-flex items-center gap-2 text-[10px] font-mono tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border border-border dark:border-white/15 bg-background/80 text-muted">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)]" />
+                {indexLabel}
               </span>
               <DeploymentStatusBadge projectId={project.id} />
             </div>
 
-            <div className="flex gap-3 shrink-0">
+            {/* External Action Buttons (z-30 stays above the full-card Link) */}
+            <div className="flex gap-1.5 shrink-0 relative z-30">
               <a
                 href={project.githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View ${project.title} repository on GitHub`}
-                className="text-muted hover:text-foreground transition-colors z-30 relative"
+                className="p-1.5 rounded-lg border border-transparent hover:border-border dark:hover:border-white/15 hover:bg-background text-muted hover:text-foreground transition-all duration-200"
               >
-                <GithubIcon size={20} />
+                <GithubIcon size={17} />
               </a>
               <a
                 href={project.liveLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${project.title} live deployment`}
-                className="text-muted hover:text-foreground transition-colors z-30 relative"
+                className="p-1.5 rounded-lg border border-transparent hover:border-border dark:hover:border-white/15 hover:bg-background text-muted hover:text-foreground transition-all duration-200"
               >
-                <ExternalLink size={20} />
+                <ExternalLink size={17} />
               </a>
             </div>
           </div>
 
           <ViewTransition name={`project-title-${project.id}`} share="morph">
-            <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground group-hover:text-accent transition-colors duration-300 mb-3 w-fit">
+            <h3 className="text-2xl font-bold tracking-tight text-foreground group-hover:text-accent transition-colors duration-300 mb-2 w-fit">
               {project.title}
             </h3>
           </ViewTransition>
 
-          <p className="text-sm md:text-base text-muted mb-5 leading-relaxed">
+          <p className="text-sm text-muted mb-4 leading-relaxed line-clamp-2">
             {project.tagline}
           </p>
 
-          <div className="p-3.5 rounded-lg border border-border/80 bg-background/70 mb-6">
-            <span className="block text-[10px] font-mono uppercase tracking-widest text-muted/80 mb-1">
+          {/* Engineering Challenge Callout with Left Accent Rail */}
+          <div className="p-3 rounded-lg border border-border/80 dark:border-white/10 border-l-2 border-l-foreground/40 dark:border-l-white/40 bg-background/60 mb-5">
+            <span className="block text-[10px] font-mono uppercase tracking-[0.16em] text-muted/80 mb-1">
               Key Engineering Challenge
             </span>
             <p className="text-xs text-muted leading-relaxed line-clamp-2">
@@ -92,143 +132,45 @@ function FlagshipProjectCard({ project }: { project: Project }) {
         </div>
 
         <div>
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.techStack.map((tech) => (
+          {/* Tech Stack Pills */}
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {project.techStack.slice(0, 6).map((tech) => (
               <span
                 key={tech}
-                className="text-xs font-mono px-2.5 py-1 bg-background border border-border rounded text-muted"
+                className="text-[11px] font-mono px-2.5 py-0.5 bg-background/80 border border-border/90 dark:border-white/10 rounded-md text-muted group-hover:border-foreground/25 dark:group-hover:border-white/25 group-hover:text-foreground/90 transition-colors duration-300"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <Link
-            href={`/projects/${project.id}`}
-            className="inline-flex items-center gap-2 text-sm font-medium text-foreground group/btn w-fit z-30 relative"
-          >
-            View Full Architecture
-            <ArrowRight
-              size={16}
-              className="group-hover/btn:translate-x-1 transition-transform duration-300"
-            />
-          </Link>
-        </div>
-      </div>
-    </ScrubbedCardSurface>
-  );
-}
-
-function BentoProjectCard({
-  project,
-  indexLabel,
-  spanClassName,
-}: {
-  project: Project;
-  indexLabel: string;
-  spanClassName: string;
-}) {
-  return (
-    <ScrubbedCardSurface
-      dataAttr="secondary"
-      className={`${spanClassName} relative group flex flex-col justify-between rounded-2xl border border-border bg-surface overflow-hidden hover:border-muted/60 transition-colors duration-500 shadow-lg`}
-      mediaWrapperClassName="h-56 sm:h-60 w-full border-b border-border relative overflow-hidden bg-surface-sunken"
-      media={
-        <ViewTransition name={`project-media-${project.id}`} share="morph">
-          <Link
-            href={`/projects/${project.id}`}
-            aria-label={`Inspect ${project.title} architecture`}
-            className="block relative h-full w-full"
-          >
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              placeholder="blur"
-              className="object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent opacity-80 group-hover:opacity-25 transition-opacity duration-500" />
-          </Link>
-        </ViewTransition>
-      }
-    >
-      <div className="p-6 md:p-7 flex flex-col flex-grow bg-surface z-20 relative">
-        <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-mono tracking-[0.18em] uppercase text-muted/80">
-              {indexLabel}
+          {/* Upgraded Tactile CTA Row */}
+          <div className="flex items-center justify-between pt-3.5 border-t border-border/70 dark:border-white/10">
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-foreground">
+              Inspect Architecture
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-1.5 transition-transform duration-300"
+              />
             </span>
-            <DeploymentStatusBadge projectId={project.id} />
-          </div>
-          <div className="flex gap-3 shrink-0">
-            <a
-              href={project.githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${project.title} repository on GitHub`}
-              className="text-muted hover:text-foreground transition-colors z-30 relative"
-            >
-              <GithubIcon size={20} />
-            </a>
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live deployment`}
-              className="text-muted hover:text-foreground transition-colors z-30 relative"
-            >
-              <ExternalLink size={20} />
-            </a>
+            <span className="text-[10px] font-mono text-muted/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              OPEN CASE STUDY ↗
+            </span>
           </div>
         </div>
-
-        <ViewTransition name={`project-title-${project.id}`} share="morph">
-          <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-accent transition-colors duration-300 mb-3 w-fit">
-            {project.title}
-          </h3>
-        </ViewTransition>
-
-        <p className="text-sm text-muted mb-6 flex-grow leading-relaxed">
-          {project.tagline}
-        </p>
-
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="text-xs font-mono px-2.5 py-1 bg-background border border-border rounded text-muted"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <Link
-          href={`/projects/${project.id}`}
-          className="flex items-center gap-2 text-sm font-medium text-foreground group/btn w-fit z-30 relative"
-        >
-          View Full Architecture
-          <ArrowRight
-            size={16}
-            className="group-hover/btn:translate-x-1 transition-transform duration-300"
-          />
-        </Link>
       </div>
-    </ScrubbedCardSurface>
+    </CarouselCardSurface>
   );
 }
 
 export default function Projects() {
-  const [flagshipProject, ...secondaryProjects] = projectsData;
-
   return (
     <section
       id="projects"
       className="py-24 px-6 border-t border-border/50 relative z-10 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto w-full">
-        <FadeIn className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <FadeIn className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="w-full">
             <div className="flex items-center gap-4 mb-4">
               <span className="text-xs font-mono tracking-[0.2em] uppercase text-muted shrink-0">
@@ -249,22 +191,12 @@ export default function Projects() {
             </p>
           </div>
         </FadeIn>
-
-        <ProjectsDeck>
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {flagshipProject && (
-              <FlagshipProjectCard project={flagshipProject} />
-            )}
-
-            {secondaryProjects.map((project, idx) => (
-              <BentoProjectCard
-                key={project.id}
-                project={project}
-                indexLabel={`0${idx + 2} // Production Architecture`}
-                spanClassName={idx === 0 ? "lg:col-span-7" : "lg:col-span-5"}
-              />
-            ))}
-          </div>
+        <ProjectsDeck
+          projects={projectsData.map((p) => ({ id: p.id, title: p.title }))}
+        >
+          {projectsData.map((project, idx) => (
+            <ProjectStageCard key={project.id} project={project} index={idx} />
+          ))}
         </ProjectsDeck>
       </div>
     </section>

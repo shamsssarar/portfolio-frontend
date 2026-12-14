@@ -268,6 +268,81 @@ html[data-theme-transitioning="true"] *::after {
   opacity: 1;
 }
 
+/* =========================================================
+   3D Rolodex Hover Physics & Active-State Scoping
+   ========================================================= */
+
+[data-carousel-card] {
+  transition:
+    scale 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Active card: restrained 1.2% lift */
+[data-carousel-card][data-active="true"]:hover {
+  scale: 1.012;
+}
+
+/* Queued peeking cards: subtle "pull from UNO deck" nudge */
+[data-carousel-card][data-active="false"]:hover {
+  translate: 0 -10px;
+}
+
+/* Inner visual slab: decoupled 3D micro-tilt */
+.rolodex-tilt-shell {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 120ms ease-out,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+  will-change: transform;
+}
+
+/* Slower, damped return when cursor leaves */
+[data-carousel-card]:not(:hover) .rolodex-tilt-shell {
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Force-flatten tilt if card becomes inactive while hovered */
+[data-carousel-card][data-active="false"] .rolodex-tilt-shell {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+/* Pause border beam & show crisp top rim on queued cards */
+[data-carousel-card][data-active="false"] .conic-border-beam {
+  animation-play-state: paused;
+  background: var(--surface);
+  border-color: var(--border);
+  border-top-color: color-mix(in srgb, var(--foreground) 25%, transparent);
+}
+
+/* Brighter top rim when hovering a queued peeking card */
+[data-carousel-card][data-active="false"]:hover .conic-border-beam {
+  border-top-color: color-mix(in srgb, var(--foreground) 55%, transparent);
+}
+
+/* Disable hover spotlight on queued back cards (space fixed!) */
+[data-carousel-card][data-active="false"] .spotlight-card:hover::before,
+[data-carousel-card][data-active="false"] .spotlight-card:hover::after {
+  opacity: 0;
+}
+
+/* Respect reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  [data-carousel-card][data-active="true"]:hover {
+    scale: 1;
+  }
+  [data-carousel-card][data-active="false"]:hover {
+    translate: 0 0;
+  }
+  .rolodex-tilt-shell {
+    transform: none !important;
+  }
+}
+
 /* Tier 1.4: Native CSS Scroll-Driven Telemetry & Section Thresholds */
 @keyframes scroll-laser-progress {
   from {
