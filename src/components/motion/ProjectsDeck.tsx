@@ -122,7 +122,7 @@ export function ProjectsDeck({ children }: { children: ReactNode }) {
       {/* Live Scrubbed Telemetry HUD above Bento Grid */}
       <div
         aria-hidden="true"
-        className="flex items-center justify-between gap-4 mb-6 px-3.5 py-2 rounded-lg border border-border/70 bg-[#0a0a0a]/75 backdrop-blur-sm"
+        className="flex items-center justify-between gap-4 mb-6 px-3.5 py-2 rounded-lg border border-border/70 bg-surface/80 backdrop-blur-sm"
       >
         <span className="text-[11px] font-mono tracking-[0.18em] uppercase text-muted">
           Architecture Matrix // 03 Systems Indexed

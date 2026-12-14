@@ -27,7 +27,7 @@ export default function Hero() {
                 <div className="overflow-hidden mb-3">
                   <div
                     data-hero-badge
-                    className="inline-flex items-center gap-2.5 text-muted text-xs md:text-sm font-mono tracking-wider uppercase px-3 py-1 rounded-full border border-border bg-[#0a0a0a]/80"
+                    className="inline-flex items-center gap-2.5 text-muted text-xs md:text-sm font-mono tracking-wider uppercase px-3 py-1 rounded-full border border-border bg-surface/80"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>{siteConfig.location}</span>
@@ -161,7 +161,7 @@ export default function Hero() {
 
                 <div
                   data-hero-portrait-shell
-                  className="relative w-72 h-72 md:w-[380px] md:h-[455px] rounded-full md:rounded-none clip-architectural-chamfer overflow-hidden border border-border bg-[#0a0a0a] z-10 flex items-center justify-center md:grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl"
+                  className="relative w-72 h-72 md:w-[380px] md:h-[455px] rounded-full md:rounded-none clip-architectural-chamfer overflow-hidden border border-border bg-surface-sunken z-10 flex items-center justify-center md:grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl"
                 >
                   <div
                     data-hero-portrait-img
@@ -179,7 +179,7 @@ export default function Hero() {
                   </div>
                   <div
                     aria-hidden="true"
-                    className="hidden md:block absolute inset-0 ring-1 ring-inset ring-white/10 pointer-events-none"
+                    className="hidden md:block absolute inset-0 ring-1 ring-inset ring-foreground/10 pointer-events-none"
                   />
                 </div>
               </div>

@@ -64,7 +64,7 @@ export default function ExperienceTimeline() {
           {impactStats.map((stat) => (
             <SpotlightSurface
               key={stat.label}
-              className="p-5 rounded-xl border border-border bg-[#0a0a0a]/85 backdrop-blur-sm"
+              className="p-5 rounded-xl border border-border bg-surface/85 backdrop-blur-sm shadow-sm"
             >
               <div className="relative z-20">
                 <div className="flex items-baseline justify-between gap-2 mb-1">
@@ -96,13 +96,13 @@ export default function ExperienceTimeline() {
                 <span
                   data-experience-dot
                   aria-hidden="true"
-                  className="absolute -left-[29px] md:-left-[43px] top-7 w-4 h-4 rounded-full border-2 border-border bg-[#050505] transition-all duration-300 data-[active=true]:border-accent data-[active=true]:bg-foreground data-[active=true]:shadow-[0_0_14px_rgba(255,255,255,0.6)]"
+                  className="absolute -left-[29px] md:-left-[43px] top-7 w-4 h-4 rounded-full border-2 border-border bg-background transition-all duration-300 data-[active=true]:border-accent data-[active=true]:bg-foreground"
                 />
 
                 <div data-experience-card className="will-change-transform">
                   <SpotlightSurface
                     beam={idx === 0}
-                    className="p-6 md:p-8 rounded-2xl border border-border bg-[#0a0a0a]/90 shadow-xl"
+                    className="p-6 md:p-8 rounded-2xl border border-border bg-surface/90 shadow-lg"
                   >
                     <div className="relative z-20">
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">

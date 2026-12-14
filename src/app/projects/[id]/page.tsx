@@ -123,7 +123,7 @@ export default async function ProjectDetail({
                 href={project.githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-2.5 bg-[#0a0a0a] border border-border rounded-md text-foreground hover:border-muted transition-colors"
+                className="flex items-center gap-2 px-5 py-2.5 bg-surface border border-border rounded-md text-foreground hover:border-muted transition-colors"
               >
                 <GithubIcon size={20} /> Repository
               </a>
@@ -144,7 +144,7 @@ export default async function ProjectDetail({
 
         {/* Visual Architecture / Application Preview */}
         <ViewTransition name={`project-media-${project.id}`} share="morph">
-          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-border bg-[#0a0a0a] mb-14 shadow-2xl">
+          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-border bg-surface-sunken mb-14 shadow-xl">
             <Image
               src={project.image}
               alt={project.imageAlt}
@@ -191,7 +191,7 @@ export default async function ProjectDetail({
           <div className="md:col-span-1">
             <SpotlightSurface
               beam
-              className="p-6 bg-[#0a0a0a] border border-border rounded-xl sticky top-28"
+              className="p-6 bg-surface border border-border rounded-xl sticky top-28"
             >
               <h3 className="text-sm font-mono tracking-wider text-muted uppercase mb-4 relative z-20">
                 Tech Stack
@@ -240,7 +240,7 @@ export default async function ProjectDetail({
             </div>
             <Link
               href={`/projects/${nextProject.id}`}
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-border bg-[#0a0a0a] text-sm font-medium text-foreground hover:border-muted transition-colors w-fit"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-border bg-surface text-sm font-medium text-foreground hover:border-muted transition-colors w-fit"
             >
               Next Case Study
               <ArrowRight

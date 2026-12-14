@@ -16,8 +16,8 @@ function FlagshipProjectCard({ project }: { project: Project }) {
     <ScrubbedCardSurface
       dataAttr="flagship"
       beam
-      className="lg:col-span-12 relative group grid lg:grid-cols-12 rounded-2xl bg-[#0a0a0a] overflow-hidden transition-colors duration-500 shadow-2xl"
-      mediaWrapperClassName="lg:col-span-7 min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] w-full border-b lg:border-b-0 lg:border-r border-border relative overflow-hidden bg-[#050505]"
+      className="lg:col-span-12 relative group grid lg:grid-cols-12 rounded-2xl bg-surface overflow-hidden transition-colors duration-500 shadow-xl"
+      mediaWrapperClassName="lg:col-span-7 min-h-[240px] sm:min-h-[300px] lg:min-h-[360px] w-full border-b lg:border-b-0 lg:border-r border-border relative overflow-hidden bg-surface-sunken"
       media={
         <ViewTransition name={`project-media-${project.id}`} share="morph">
           <Link
@@ -30,15 +30,15 @@ function FlagshipProjectCard({ project }: { project: Project }) {
               alt={project.imageAlt}
               fill
               placeholder="blur"
-              className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+              className="object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
               sizes="(max-width: 1024px) 100vw, 660px"
             />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-[#0a0a0a]/85 opacity-80 group-hover:opacity-35 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-surface/75 opacity-75 group-hover:opacity-25 transition-opacity duration-500" />
           </Link>
         </ViewTransition>
       }
     >
-      <div className="lg:col-span-5 p-7 md:p-8 flex flex-col justify-between bg-[#0a0a0a] z-20 relative">
+      <div className="lg:col-span-5 p-7 md:p-8 flex flex-col justify-between bg-surface z-20 relative">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -131,8 +131,8 @@ function BentoProjectCard({
   return (
     <ScrubbedCardSurface
       dataAttr="secondary"
-      className={`${spanClassName} relative group flex flex-col justify-between rounded-2xl border border-border bg-[#0a0a0a] overflow-hidden hover:border-muted/60 transition-colors duration-500 shadow-xl`}
-      mediaWrapperClassName="h-56 sm:h-60 w-full border-b border-border relative overflow-hidden bg-[#050505]"
+      className={`${spanClassName} relative group flex flex-col justify-between rounded-2xl border border-border bg-surface overflow-hidden hover:border-muted/60 transition-colors duration-500 shadow-lg`}
+      mediaWrapperClassName="h-56 sm:h-60 w-full border-b border-border relative overflow-hidden bg-surface-sunken"
       media={
         <ViewTransition name={`project-media-${project.id}`} share="morph">
           <Link
@@ -145,15 +145,15 @@ function BentoProjectCard({
               alt={project.imageAlt}
               fill
               placeholder="blur"
-              className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+              className="object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-500"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90 group-hover:opacity-35 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent opacity-80 group-hover:opacity-25 transition-opacity duration-500" />
           </Link>
         </ViewTransition>
       }
     >
-      <div className="p-6 md:p-7 flex flex-col flex-grow bg-[#0a0a0a] z-20 relative">
+      <div className="p-6 md:p-7 flex flex-col flex-grow bg-surface z-20 relative">
         <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-mono tracking-[0.18em] uppercase text-muted/80">

@@ -15,6 +15,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { CheckCircle2, Cpu, ShieldCheck } from "lucide-react";
+import { useTheme } from "@/components/ui/ThemeProvider";
 import type {
   ArchitectureNodeSpec,
   ProjectArchitectureSpec,
@@ -30,8 +31,8 @@ function SystemArchitectureNode({ data }: NodeProps<Node<SystemNodeData>>) {
     <div
       className={`w-[215px] rounded-xl px-4 py-3.5 transition-all duration-300 cursor-pointer select-none ${
         data.isSelected
-          ? "bg-[#111111] border-2 border-foreground shadow-[0_0_28px_rgba(255,255,255,0.14)]"
-          : "bg-[#0a0a0a]/95 border border-border hover:border-muted"
+          ? "bg-surface-elevated border-2 border-foreground shadow-lg"
+          : "bg-surface/95 border border-border hover:border-muted shadow-sm"
       }`}
     >
       <Handle
@@ -46,7 +47,7 @@ function SystemArchitectureNode({ data }: NodeProps<Node<SystemNodeData>>) {
         </span>
         <span
           className={`w-1.5 h-1.5 rounded-full ${
-            data.isSelected ? "bg-emerald-400" : "bg-muted/60"
+            data.isSelected ? "bg-emerald-500" : "bg-muted/60"
           }`}
         />
       </div>
@@ -81,6 +82,9 @@ export default function ProjectArchitectureFlow({
 }: {
   spec: ProjectArchitectureSpec;
 }) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   const [selectedId, setSelectedId] = useState<string>(
     spec.nodes[0]?.id ?? "",
   );
@@ -108,6 +112,9 @@ export default function ProjectArchitectureFlow({
         const touchesSelected =
           edge.source === selectedNode?.id || edge.target === selectedNode?.id;
 
+        const activeStroke = isDark ? "#ffffff" : "#09090b";
+        const idleStroke = isDark ? "#525252" : "#a1a1aa";
+
         return {
           id: edge.id,
           source: edge.source,
@@ -115,36 +122,36 @@ export default function ProjectArchitectureFlow({
           label: edge.label,
           animated: true,
           style: {
-            stroke: touchesSelected ? "#ffffff" : "#525252",
+            stroke: touchesSelected ? activeStroke : idleStroke,
             strokeWidth: touchesSelected ? 2 : 1.4,
           },
           labelStyle: {
-            fill: "#d4d4d4",
+            fill: isDark ? "#d4d4d4" : "#27272a",
             fontSize: 10,
             fontFamily: "var(--font-geist-mono), monospace",
           },
           labelBgStyle: {
-            fill: "#0a0a0a",
-            stroke: "#262626",
+            fill: isDark ? "#0a0a0a" : "#ffffff",
+            stroke: isDark ? "#262626" : "#e4e4e7",
             strokeWidth: 1,
           },
           labelBgPadding: [6, 3] as [number, number],
           labelBgBorderRadius: 4,
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: touchesSelected ? "#ffffff" : "#737373",
+            color: touchesSelected ? activeStroke : idleStroke,
             width: 16,
             height: 16,
           },
         };
       }),
-    [spec.edges, selectedNode?.id],
+    [spec.edges, selectedNode?.id, isDark],
   );
 
   return (
-    <div className="rounded-2xl border border-border bg-[#080808] overflow-hidden shadow-2xl">
+    <div className="rounded-2xl border border-border bg-surface overflow-hidden shadow-xl">
       {/* Diagram Header */}
-      <div className="px-6 py-4 border-b border-border bg-[#0a0a0a] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-border bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted block mb-1">
             Interactive Topology // React Flow Engine
@@ -162,7 +169,7 @@ export default function ProjectArchitectureFlow({
       <div
         role="tablist"
         aria-label="System architecture nodes"
-        className="px-6 py-3 border-b border-border/70 bg-[#070707] flex flex-wrap gap-2"
+        className="px-6 py-3 border-b border-border/70 bg-surface-sunken flex flex-wrap gap-2"
       >
         {spec.nodes.map((node) => {
           const active = node.id === selectedNode?.id;
@@ -176,7 +183,7 @@ export default function ProjectArchitectureFlow({
               className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors ${
                 active
                   ? "bg-foreground text-background font-semibold"
-                  : "bg-[#0e0e0e] text-muted border border-border hover:text-foreground hover:border-muted"
+                  : "bg-surface text-muted border border-border hover:text-foreground hover:border-muted"
               }`}
             >
               {node.title}
@@ -186,7 +193,7 @@ export default function ProjectArchitectureFlow({
       </div>
 
       {/* React Flow Interactive Viewport */}
-      <div className="h-[340px] md:h-[380px] w-full bg-[#050505]">
+      <div className="h-[340px] md:h-[380px] w-full bg-background">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -199,24 +206,24 @@ export default function ProjectArchitectureFlow({
           nodesDraggable={false}
           nodesConnectable={false}
           proOptions={{ hideAttribution: true }}
-          className="dark !bg-[#050505]"
+          className={`${isDark ? "dark" : ""} !bg-background`}
         >
           <Background
             variant={BackgroundVariant.Dots}
             gap={22}
             size={1}
-            color="#242424"
+            color={isDark ? "#242424" : "#d4d4d8"}
           />
           <Controls
             showInteractive={false}
-            className="!bg-[#0a0a0a] !border-border !shadow-xl [&_button]:!bg-[#0a0a0a] [&_button]:!border-border [&_button]:!fill-neutral-400 hover:[&_button]:!fill-white"
+            className="!bg-surface !border-border !shadow-lg [&_button]:!bg-surface [&_button]:!border-border [&_button]:!fill-current !text-muted hover:[&_button]:!text-foreground"
           />
         </ReactFlow>
       </div>
 
       {/* Selected Node Deep-Dive Inspector */}
       {selectedNode && (
-        <div className="p-6 bg-[#0a0a0a] border-t border-border grid md:grid-cols-12 gap-6">
+        <div className="p-6 bg-surface border-t border-border grid md:grid-cols-12 gap-6">
           <div className="md:col-span-5 flex flex-col justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted mb-2">
@@ -231,10 +238,10 @@ export default function ProjectArchitectureFlow({
               </p>
             </div>
 
-            <div className="p-3.5 rounded-lg border border-border bg-background/80 flex items-start gap-2.5">
+            <div className="p-3.5 rounded-lg border border-border bg-surface-sunken/80 flex items-start gap-2.5">
               <ShieldCheck
                 size={16}
-                className="text-emerald-400 shrink-0 mt-0.5"
+                className="text-emerald-500 shrink-0 mt-0.5"
               />
               <div>
                 <span className="block text-[10px] font-mono uppercase tracking-widest text-muted mb-0.5">
@@ -247,7 +254,7 @@ export default function ProjectArchitectureFlow({
             </div>
           </div>
 
-          <div className="md:col-span-7 p-4 rounded-xl border border-border bg-[#060606]">
+          <div className="md:col-span-7 p-4 rounded-xl border border-border bg-surface-sunken/60">
             <span className="block text-[11px] font-mono uppercase tracking-widest text-muted mb-3">
               Schema Models, Endpoints &amp; Runtime Contracts
             </span>
@@ -255,12 +262,9 @@ export default function ProjectArchitectureFlow({
               {selectedNode.artifacts.map((artifact) => (
                 <li
                   key={artifact}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-md bg-[#0c0c0c] border border-border/70 text-xs font-mono text-foreground/90"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-md bg-surface border border-border/70 text-xs font-mono text-foreground/90"
                 >
-                  <CheckCircle2
-                    size={14}
-                    className="text-muted shrink-0"
-                  />
+                  <CheckCircle2 size={14} className="text-muted shrink-0" />
                   <span className="break-all">{artifact}</span>
                 </li>
               ))}

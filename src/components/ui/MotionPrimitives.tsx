@@ -145,7 +145,7 @@ export function ParallaxLayer({
 
 export function ParallaxCardShell({
   media,
-  mediaWrapperClassName = "h-48 w-full border-b border-border relative overflow-hidden bg-[#050505]",
+  mediaWrapperClassName = "h-48 w-full border-b border-border relative overflow-hidden bg-surface-sunken",
   beam = false,
   children,
   className = "",

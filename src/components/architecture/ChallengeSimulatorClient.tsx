@@ -29,9 +29,9 @@ export function ChallengeSimulatorClient({
   const isEngineered = mode === "engineered";
 
   return (
-    <div className="rounded-2xl border border-border bg-[#080808] overflow-hidden shadow-2xl">
+    <div className="rounded-2xl border border-border bg-surface overflow-hidden shadow-xl">
       {/* Header & Interactive Mode Switcher */}
-      <div className="p-6 border-b border-border bg-[#0a0a0a] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="p-6 border-b border-border bg-surface flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="max-w-xl">
           <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted block mb-1">
             Engineering Trade-Off Simulator // Before vs. After
@@ -47,7 +47,7 @@ export function ChallengeSimulatorClient({
         <div
           role="tablist"
           aria-label="Compare naive bottleneck against production architecture"
-          className="inline-flex p-1 rounded-xl border border-border bg-[#050505] shrink-0 self-start lg:self-center"
+          className="inline-flex p-1 rounded-xl border border-border bg-surface-sunken shrink-0 self-start lg:self-center"
         >
           <button
             type="button"
@@ -56,7 +56,7 @@ export function ChallengeSimulatorClient({
             onClick={() => setMode("naive")}
             className={`relative px-3.5 py-2 rounded-lg text-xs font-mono transition-colors ${
               !isEngineered
-                ? "text-amber-300"
+                ? "text-amber-600 dark:text-amber-300 font-medium"
                 : "text-muted hover:text-foreground"
             }`}
           >
@@ -64,12 +64,12 @@ export function ChallengeSimulatorClient({
               <motion.span
                 layoutId="simulator-tab-pill"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                className="absolute inset-0 rounded-lg bg-amber-500/10 border border-amber-500/30"
+                className="absolute inset-0 rounded-lg bg-amber-500/15 border border-amber-500/35"
               />
             )}
             <span className="relative z-10 flex items-center gap-1.5">
-              <AlertTriangle size={13} />
-              Naive Bottleneck
+              <AlertTriangle size={13} className="text-amber-500" />
+              <span className="text-foreground">Naive Bottleneck</span>
             </span>
           </button>
 
@@ -80,7 +80,7 @@ export function ChallengeSimulatorClient({
             onClick={() => setMode("engineered")}
             className={`relative px-3.5 py-2 rounded-lg text-xs font-mono transition-colors ${
               isEngineered
-                ? "text-emerald-300"
+                ? "text-emerald-600 dark:text-emerald-300 font-medium"
                 : "text-muted hover:text-foreground"
             }`}
           >
@@ -88,26 +88,26 @@ export function ChallengeSimulatorClient({
               <motion.span
                 layoutId="simulator-tab-pill"
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                className="absolute inset-0 rounded-lg bg-emerald-500/10 border border-emerald-500/30"
+                className="absolute inset-0 rounded-lg bg-emerald-500/15 border border-emerald-500/35"
               />
             )}
             <span className="relative z-10 flex items-center gap-1.5">
-              <CheckCircle2 size={13} />
-              Production Fix
+              <CheckCircle2 size={13} className="text-emerald-500" />
+              <span className="text-foreground">Production Fix</span>
             </span>
           </button>
         </div>
       </div>
 
       {/* Benchmark Readout + Explanation */}
-      <div className="p-6 grid md:grid-cols-12 gap-6 border-b border-border/80 bg-[#070707]">
-        <div className="md:col-span-5 p-4 rounded-xl border border-border bg-[#0b0b0b] flex flex-col justify-between gap-4">
+      <div className="p-6 grid md:grid-cols-12 gap-6 border-b border-border/80 bg-surface-sunken/60">
+        <div className="md:col-span-5 p-4 rounded-xl border border-border bg-surface flex flex-col justify-between gap-4">
           <div className="flex items-center justify-between gap-2">
             <span
               className={`text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full border ${
                 isEngineered
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                  : "border-amber-500/30 bg-amber-500/10 text-amber-300"
+                  ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-600"
+                  : "border-amber-500/35 bg-amber-500/10 text-amber-600"
               }`}
             >
               {activeSide.badge}
@@ -124,7 +124,7 @@ export function ChallengeSimulatorClient({
                 animate={{ width: `${activeSide.barPercent}%` }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
                 className={`h-full rounded-full ${
-                  isEngineered ? "bg-emerald-400" : "bg-amber-400"
+                  isEngineered ? "bg-emerald-500" : "bg-amber-500"
                 }`}
               />
             </div>
@@ -144,9 +144,9 @@ export function ChallengeSimulatorClient({
         </div>
       </div>
 
-      {/* Zero-Client-JS Pre-Highlighted Shiki Code Window */}
-      <div className="bg-[#050505]">
-        <div className="px-5 py-2.5 border-b border-border/70 bg-[#0a0a0a] flex items-center justify-between">
+      {/* Zero-Client-JS Dual-Theme Shiki Code Window */}
+      <div className="bg-background">
+        <div className="px-5 py-2.5 border-b border-border/70 bg-surface flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-mono text-muted">
             <FileCode2 size={14} className="text-foreground" />
             <span>{activeSide.filename}</span>

@@ -1,18 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  /* Core Palette */
-  --background: #050505; /* Deep, premium charcoal (not pure black) */
-  --foreground: #e5e5e5; /* Crisp off-white for readable text */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-  /* Accents & UI Elements */
-  --muted: #a3a3a3;      /* Sophisticated silver for secondary text */
-  --accent: #ffffff;     /* Stark white for highlights and hover states */
-  --border: #1f1f1f;     /* Barely-there borders for structural clean lines */
+  /* Core Dark Palette ("Anodized Charcoal" — Default) */
+  --background: #050505;
+  --surface: #0a0a0a;
+  --surface-sunken: #070707;
+  --surface-elevated: #141414;
+  --foreground: #e5e5e5;
+  --muted: #a3a3a3;
+  --accent: #ffffff;
+  --border: #1f1f1f;
+
+  /* Optical & Lighting Tokens */
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --beam-highlight: rgba(255, 255, 255, 0.62);
+  --beam-mid: #52525b;
+  --spotlight-glow: rgba(255, 255, 255, 0.065);
+  --spotlight-ring: rgba(255, 255, 255, 0.48);
+  --laser-start: rgba(163, 163, 163, 0.25);
+  --laser-mid: rgba(229, 229, 229, 0.85);
+  --laser-end: #ffffff;
+  --laser-shadow: rgba(255, 255, 255, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Light Palette ("Architectural Drafting Paper") */
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-sunken: #f3f4f6;
+  --surface-elevated: #eaeaea;
+  --foreground: #09090b;
+  --muted: #52525b;
+  --accent: #09090b;
+  --border: #e4e4e7;
+
+  /* Optical & Lighting Tokens */
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --beam-highlight: rgba(9, 9, 11, 0.58);
+  --beam-mid: #a1a1aa;
+  --spotlight-glow: rgba(9, 9, 11, 0.038);
+  --spotlight-ring: rgba(9, 9, 11, 0.3);
+  --laser-start: rgba(82, 82, 91, 0.2);
+  --laser-mid: rgba(24, 24, 27, 0.8);
+  --laser-end: #09090b;
+  --laser-shadow: rgba(9, 9, 11, 0.18);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -29,7 +72,48 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Tier 1.1: Shared-Element View Transitions */
+::selection {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+/* Shiki Zero-JS Dual Theme CSS Variable Switching */
+.shiki,
+.shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+:root[data-theme="light"] .shiki,
+:root[data-theme="light"] .shiki span {
+  color: var(--shiki-light) !important;
+  background-color: transparent !important;
+}
+
+/* Disable default browser ViewTransition cross-fade on root so the diagonal polygon curtain owns the animation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Isolate theme snapshots ONLY on descendants (never on html itself, so html retains view-transition-name: root) */
+html[data-theme-transitioning="true"] *,
+html[data-theme-transitioning="true"] *::before,
+html[data-theme-transitioning="true"] *::after {
+  view-transition-name: none !important;
+  transition: none !important;
+}
+
+/* Tier 1.1: Shared-Element Route View Transitions */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(.morph) {
     animation-duration: 420ms;
@@ -59,8 +143,8 @@ body {
 .bg-blueprint-grid {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   mask-image: radial-gradient(
     ellipse 85% 75% at 50% 35%,
     #000000 20%,
@@ -114,14 +198,14 @@ body {
 .conic-border-beam {
   border: 1px solid transparent;
   background:
-    linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
     conic-gradient(
         from var(--border-angle),
-        #1f1f1f 0%,
-        #1f1f1f 74%,
-        rgba(255, 255, 255, 0.58) 88%,
-        #52525b 95%,
-        #1f1f1f 100%
+        var(--border) 0%,
+        var(--border) 74%,
+        var(--beam-highlight) 88%,
+        var(--beam-mid) 95%,
+        var(--border) 100%
       )
       border-box;
 }
@@ -149,7 +233,7 @@ body {
   transition: opacity 350ms ease;
   background: radial-gradient(
     420px circle at var(--spotlight-x) var(--spotlight-y),
-    rgba(255, 255, 255, 0.065),
+    var(--spotlight-glow),
     transparent 65%
   );
 }
@@ -166,7 +250,7 @@ body {
   transition: opacity 350ms ease;
   background: radial-gradient(
     280px circle at var(--spotlight-x) var(--spotlight-y),
-    rgba(255, 255, 255, 0.48),
+    var(--spotlight-ring),
     transparent 70%
   );
   mask:
@@ -210,11 +294,11 @@ body {
   transform: scaleX(0);
   background: linear-gradient(
     90deg,
-    rgba(163, 163, 163, 0.25) 0%,
-    rgba(229, 229, 229, 0.85) 70%,
-    #ffffff 100%
+    var(--laser-start) 0%,
+    var(--laser-mid) 70%,
+    var(--laser-end) 100%
   );
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 12px var(--laser-shadow);
 }
 
 .telemetry-rule {

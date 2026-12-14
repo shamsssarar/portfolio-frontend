@@ -237,7 +237,7 @@ export default function Contact() {
           {/* Right Column: Contact Form */}
           <SpotlightSurface
             beam
-            className="p-6 md:p-8 rounded-2xl bg-[#0a0a0a]/90 shadow-2xl"
+            className="p-6 md:p-8 rounded-2xl bg-surface/95 shadow-xl"
           >
             <motion.form
               onSubmit={handleSubmit}
@@ -280,7 +280,7 @@ export default function Contact() {
                   maxLength={80}
                   autoComplete="name"
                   placeholder="John Doe"
-                  className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors shadow-lg"
+                  className="px-4 py-3 bg-surface-sunken border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -300,7 +300,7 @@ export default function Contact() {
                   maxLength={120}
                   autoComplete="email"
                   placeholder="john@example.com"
-                  className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors shadow-lg"
+                  className="px-4 py-3 bg-surface-sunken border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors"
                 />
               </div>
             </div>
@@ -320,7 +320,7 @@ export default function Contact() {
                 onChange={handleChange}
                 maxLength={140}
                 placeholder="Remote Full-Stack Opportunity"
-                className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors shadow-lg"
+                className="px-4 py-3 bg-surface-sunken border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors"
               />
             </div>
 
@@ -341,7 +341,7 @@ export default function Contact() {
                 maxLength={2500}
                 rows={5}
                 placeholder="Hello Shams, I'd like to discuss..."
-                className="px-4 py-3 bg-[#0a0a0a] border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors resize-none shadow-lg"
+                className="px-4 py-3 bg-surface-sunken border border-border rounded-md text-foreground focus:outline-none focus:border-muted transition-colors resize-none"
               />
             </div>
 

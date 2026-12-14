@@ -12,10 +12,12 @@ import {
   Navigation,
   Search,
   Sparkles,
+  SunMoon,
 } from "lucide-react";
 import { projectsData } from "@/lib/projects";
 import { siteConfig } from "@/lib/site-config";
 import { triggerResumeModal } from "@/components/ui/RecruiterActions";
+import { triggerThemeToggle } from "@/components/ui/ThemeProvider";
 
 export function triggerCommandPalette() {
   if (typeof window !== "undefined") {
@@ -94,10 +96,10 @@ export function CommandPalette() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-2xl border border-border bg-[#0a0a0a] shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="w-full max-w-xl rounded-2xl border border-border bg-surface shadow-[0_24px_80px_rgba(0,0,0,0.45)] overflow-hidden"
       >
         <Command label="Command Menu" className="w-full">
-          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border bg-[#080808]">
+          <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border bg-surface-sunken">
             <Search size={16} className="text-muted shrink-0" />
             <Command.Input
               autoFocus
@@ -127,7 +129,7 @@ export function CommandPalette() {
               <Command.Item
                 value="Preview Resume Inline Modal PDF"
                 onSelect={() => runAction(triggerResumeModal)}
-                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <FileText size={15} />
@@ -148,7 +150,7 @@ export function CommandPalette() {
                     link.click();
                   })
                 }
-                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <Download size={15} />
@@ -160,7 +162,7 @@ export function CommandPalette() {
               <Command.Item
                 value={`Copy Email Address ${siteConfig.email}`}
                 onSelect={handleCopyEmail}
-                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <Copy size={15} />
@@ -183,7 +185,7 @@ export function CommandPalette() {
                   onSelect={() =>
                     runAction(() => router.push(`/projects/${project.id}`))
                   }
-                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
                     <Layers size={15} />
@@ -212,7 +214,7 @@ export function CommandPalette() {
                   key={nav.href}
                   value={`Go to ${nav.label}`}
                   onSelect={() => runAction(() => router.push(nav.href))}
-                  className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                  className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
                 >
                   <span className="flex items-center gap-2.5">
                     <Navigation size={14} />
@@ -227,9 +229,26 @@ export function CommandPalette() {
               className="mt-2 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-widest [&_[cmdk-group-heading]]:text-muted"
             >
               <Command.Item
+                value="Switch Toggle Theme Light Dark Mode Corner Sweep"
+                onSelect={() => {
+                  setOpen(false);
+                  setTimeout(triggerThemeToggle, 40);
+                }}
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
+              >
+                <span className="flex items-center gap-2.5">
+                  <SunMoon size={14} />
+                  <span>Toggle Theme (Dark / Light)</span>
+                </span>
+                <span className="text-[11px] font-mono text-muted/70">
+                  Corner Sweep
+                </span>
+              </Command.Item>
+
+              <Command.Item
                 value="Toggle Ambient Matrix Rain Background Canvas"
                 onSelect={handleToggleMatrix}
-                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <Sparkles size={14} />
@@ -251,7 +270,7 @@ export function CommandPalette() {
                     ),
                   )
                 }
-                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <ArrowUpRight size={14} />
@@ -273,7 +292,7 @@ export function CommandPalette() {
                     ),
                   )
                 }
-                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-[#161616] data-[selected=true]:text-foreground transition-colors"
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
               >
                 <span className="flex items-center gap-2.5">
                   <ArrowUpRight size={14} />
@@ -286,7 +305,7 @@ export function CommandPalette() {
             </Command.Group>
           </Command.List>
 
-          <div className="px-4 py-2.5 border-t border-border bg-[#070707] flex items-center justify-between text-[11px] font-mono text-muted/80">
+          <div className="px-4 py-2.5 border-t border-border bg-surface-sunken flex items-center justify-between text-[11px] font-mono text-muted/80">
             <span>↑↓ Navigate • ↵ Select</span>
             <span>⌘K / Ctrl+K</span>
           </div>

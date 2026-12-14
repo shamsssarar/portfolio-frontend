@@ -63,7 +63,7 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`group inline-flex items-center gap-2 px-4 py-3 rounded-md border border-border bg-[#0a0a0a]/90 text-sm font-medium text-muted hover:text-foreground hover:border-muted transition-colors ${className}`.trim()}
+      className={`group inline-flex items-center gap-2 px-4 py-3 rounded-md border border-border bg-surface/90 text-sm font-medium text-muted hover:text-foreground hover:border-muted transition-colors ${className}`.trim()}
     >
       {copied ? (
         <>
@@ -139,10 +139,10 @@ export function ResumeViewerModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl h-[88vh] max-h-[920px] flex flex-col bg-[#0a0a0a] rounded-2xl border border-border shadow-[0_24px_80px_rgba(0,0,0,0.9)] overflow-hidden"
+        className="w-full max-w-4xl h-[88vh] max-h-[920px] flex flex-col bg-surface rounded-2xl border border-border shadow-[0_24px_80px_rgba(0,0,0,0.5)] overflow-hidden"
       >
         {/* Top Modal Action Bar */}
-        <div className="px-4 sm:px-5 py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-3 bg-[#080808] shrink-0">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-3 bg-surface-sunken shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <FileText size={18} className="text-muted shrink-0" />
             <span className="text-xs sm:text-sm font-mono text-foreground truncate">
@@ -172,7 +172,7 @@ export function ResumeViewerModal() {
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close resume preview"
-              className="p-1.5 rounded-md text-muted hover:text-foreground hover:bg-white/5 transition-colors"
+              className="p-1.5 rounded-md text-muted hover:text-foreground hover:bg-surface-elevated transition-colors"
             >
               <X size={18} />
             </button>
@@ -180,14 +180,14 @@ export function ResumeViewerModal() {
         </div>
 
         {/* Full-Bleed Flex-1 PDF Viewport with Mobile/Plugin Fallback */}
-        <div className="relative flex-1 min-h-0 w-full bg-[#141414]">
+        <div className="relative flex-1 min-h-0 w-full bg-surface-sunken">
           <object
             data={pdfViewerSrc}
             type="application/pdf"
             aria-label={`${siteConfig.name} Resume PDF`}
             className="absolute inset-0 w-full h-full block border-0"
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-[#0c0c0c]">
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-surface-sunken">
               <FileText size={36} className="text-muted mb-4" />
               <p className="text-base font-medium text-foreground mb-2">
                 Inline PDF preview isn&apos;t supported in this browser view.
@@ -201,7 +201,7 @@ export function ResumeViewerModal() {
                   href={siteConfig.resumePath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-[#0a0a0a] text-sm font-medium text-foreground hover:border-muted transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-surface text-sm font-medium text-foreground hover:border-muted transition-colors"
                 >
                   <ExternalLink size={15} />
                   Open in New Tab

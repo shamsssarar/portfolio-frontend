@@ -107,7 +107,7 @@ export default function About() {
                 <StaggerItem key={category.title}>
                   <SpotlightSurface
                     beam={index === 0}
-                    className="p-6 rounded-xl border border-border bg-[#0a0a0a]/90 backdrop-blur-sm transition-colors duration-300 shadow-xl"
+                    className="p-6 rounded-xl border border-border bg-surface/90 backdrop-blur-sm transition-colors duration-300 shadow-lg"
                   >
                     <div className="flex items-center gap-3 mb-4 relative z-20">
                       {category.icon}

@@ -9,6 +9,7 @@ import { BrandLogo } from "@/components/ui/Icons";
 import { triggerCommandPalette } from "@/components/ui/CommandPalette";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { triggerResumeModal } from "@/components/ui/RecruiterActions";
+import { ThemeToggleButton } from "@/components/ui/ThemeProvider";
 import { siteConfig } from "@/lib/site-config";
 
 const navLinks = [
@@ -87,7 +88,7 @@ export default function Navbar() {
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className="fixed top-6 inset-x-0 z-50 flex justify-center px-4"
     >
-      <nav className="w-full max-w-5xl rounded-2xl md:rounded-full border border-border/60 bg-[#050505]/85 backdrop-blur-md shadow-2xl">
+      <nav className="w-full max-w-5xl rounded-2xl md:rounded-full border border-border/70 bg-surface/85 backdrop-blur-md shadow-xl">
         <div className="px-6 h-16 flex items-center justify-between">
           {/* Brand/Logo */}
           <Link href="/" className="flex items-center group">
@@ -122,7 +123,7 @@ export default function Navbar() {
                           stiffness: 380,
                           damping: 30,
                         }}
-                        className="absolute inset-0 rounded-full bg-white/[0.08] border border-white/15 -z-10"
+                        className="absolute inset-0 rounded-full bg-foreground/[0.07] border border-foreground/15 -z-10"
                       />
                     )}
                     {link.name}
@@ -131,11 +132,13 @@ export default function Navbar() {
               })}
             </div>
 
+            <ThemeToggleButton />
+
             <button
               type="button"
               onClick={triggerCommandPalette}
               aria-label="Open command palette (Ctrl+K or Cmd+K)"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 mr-1 rounded-full border border-border bg-[#0a0a0a] text-xs font-mono text-muted hover:text-foreground hover:border-muted transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 mr-1 rounded-full border border-border bg-surface-sunken text-xs font-mono text-muted hover:text-foreground hover:border-muted transition-colors"
             >
               <span>⌘K</span>
             </button>
@@ -152,12 +155,13 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Actions & Menu Toggle */}
-          <div className="flex md:hidden items-center gap-2.5">
+          <div className="flex md:hidden items-center gap-2">
+            <ThemeToggleButton />
             <button
               type="button"
               onClick={triggerCommandPalette}
               aria-label="Open command palette"
-              className="px-2.5 py-1 rounded-md border border-border bg-[#0a0a0a] text-xs font-mono text-muted hover:text-foreground"
+              className="px-2.5 py-1 rounded-md border border-border bg-surface-sunken text-xs font-mono text-muted hover:text-foreground"
             >
               ⌘K
             </button>

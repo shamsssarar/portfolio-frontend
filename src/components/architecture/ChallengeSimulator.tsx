@@ -10,11 +10,19 @@ export async function ChallengeSimulator({
   const [naiveHtml, engineeredHtml] = await Promise.all([
     codeToHtml(spec.challenge.naive.code, {
       lang: "typescript",
-      theme: "github-dark-default",
+      themes: {
+        dark: "github-dark-default",
+        light: "github-light-default",
+      },
+      defaultColor: false,
     }),
     codeToHtml(spec.challenge.engineered.code, {
       lang: "typescript",
-      theme: "github-dark-default",
+      themes: {
+        dark: "github-dark-default",
+        light: "github-light-default",
+      },
+      defaultColor: false,
     }),
   ]);
 

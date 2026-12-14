@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import MatrixRain from "@/components/ui/MatrixRain";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { ResumeViewerModal } from "@/components/ui/RecruiterActions";
+import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { siteConfig } from "@/lib/site-config";
 
 const geistSans = Geist({
@@ -78,13 +79,37 @@ const personJsonLd = {
   ],
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('sd-theme');
+    var theme = saved === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {
+    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.classList.add('dark');
+    document.documentElement.style.colorScheme = 'dark';
+  }
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth bg-[#050505]">
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className="dark scroll-smooth bg-background"
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         id="top"
         className={`${geistSans.variable} ${geistMono.variable} antialiased text-foreground min-h-screen flex flex-col`}
@@ -94,34 +119,36 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
 
-        {/* Layered Atmospheric Environment: Blueprint Grid + Vignetted Matrix + Matte Film Grain */}
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-0 pointer-events-none bg-blueprint-grid"
-        />
+        <ThemeProvider>
+          {/* Layered Atmospheric Environment: Blueprint Grid + Vignetted Matrix + Matte Film Grain */}
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-0 pointer-events-none bg-blueprint-grid"
+          />
 
-        <MatrixRain />
+          <MatrixRain />
 
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-[1] pointer-events-none opacity-[0.024] bg-noise-grain"
-        />
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-[1] pointer-events-none opacity-[0.024] bg-noise-grain"
+          />
 
-        {/* Compositor-Driven Top Reading Progress Laser */}
-        <div
-          aria-hidden="true"
-          className="fixed top-0 inset-x-0 h-[2px] z-[60] pointer-events-none scroll-progress-laser"
-        />
+          {/* Compositor-Driven Top Reading Progress Laser */}
+          <div
+            aria-hidden="true"
+            className="fixed top-0 inset-x-0 h-[2px] z-[60] pointer-events-none scroll-progress-laser"
+          />
 
-        <Navbar />
+          <Navbar />
 
-        <div className="relative z-10 flex-grow">{children}</div>
+          <div className="relative z-10 flex-grow">{children}</div>
 
-        <Footer />
+          <Footer />
 
-        {/* Global Interactive Developer Overlays */}
-        <CommandPalette />
-        <ResumeViewerModal />
+          {/* Global Interactive Developer Overlays */}
+          <CommandPalette />
+          <ResumeViewerModal />
+        </ThemeProvider>
       </body>
     </html>
   );

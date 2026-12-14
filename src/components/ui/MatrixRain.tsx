@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { PortfolioTheme } from "@/components/ui/ThemeProvider";
 
 const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
 const CHARS = CHARSET.split("");
@@ -11,6 +12,7 @@ const STORAGE_KEY = "sd-ambient-matrix";
 export default function MatrixRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isPausedRef = useRef(false);
+  const themeModeRef = useRef<PortfolioTheme>("dark");
   const [isPaused, setIsPaused] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
 
@@ -18,6 +20,9 @@ export default function MatrixRain() {
     const reducedMotionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
+
+    themeModeRef.current =
+      document.documentElement.dataset.theme === "light" ? "light" : "dark";
 
     const savedPref = window.sessionStorage.getItem(STORAGE_KEY);
     const initialPaused = savedPref === "paused";
@@ -48,7 +53,7 @@ export default function MatrixRain() {
     // Scroll-velocity coupling state
     let lastScrollY = window.scrollY;
     let lastScrollTime = performance.now();
-    let velocityBoost = 0; // 0 (at rest) -> ~2.2 (rapid scroll)
+    let velocityBoost = 0;
 
     const configureCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -83,7 +88,6 @@ export default function MatrixRain() {
         return;
       }
 
-      // Dynamic interval accelerates smoothly during fast scrolling
       const dynamicInterval = Math.max(
         15,
         BASE_FRAME_INTERVAL_MS - velocityBoost * 8,
@@ -92,17 +96,27 @@ export default function MatrixRain() {
       if (timestamp - lastFrameTime >= dynamicInterval) {
         lastFrameTime = timestamp;
 
-        // Exponentially decay scroll velocity back to calm resting drift
         velocityBoost *= 0.9;
         if (velocityBoost < 0.02) velocityBoost = 0;
 
-        const trailAlpha = velocityBoost > 0.2 ? 0.14 : 0.1;
-        ctx.fillStyle = `rgba(5, 5, 5, ${trailAlpha})`;
-        ctx.fillRect(0, 0, width, height);
+        const isLight = themeModeRef.current === "light";
 
-        // Gently brighten glyphs during scroll momentum bursts
-        const shade = Math.min(125, Math.round(85 + velocityBoost * 18));
-        ctx.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
+        if (isLight) {
+          const trailAlpha = velocityBoost > 0.2 ? 0.2 : 0.15;
+          ctx.fillStyle = `rgba(250, 250, 250, ${trailAlpha})`;
+          ctx.fillRect(0, 0, width, height);
+
+          const ink = Math.max(115, Math.round(165 - velocityBoost * 18));
+          ctx.fillStyle = `rgb(${ink}, ${ink}, ${ink + 4})`;
+        } else {
+          const trailAlpha = velocityBoost > 0.2 ? 0.14 : 0.1;
+          ctx.fillStyle = `rgba(5, 5, 5, ${trailAlpha})`;
+          ctx.fillRect(0, 0, width, height);
+
+          const shade = Math.min(125, Math.round(85 + velocityBoost * 18));
+          ctx.fillStyle = `rgb(${shade}, ${shade}, ${shade})`;
+        }
+
         ctx.font = `${FONT_SIZE}px monospace`;
 
         const step = 1 + velocityBoost * 0.42;
@@ -148,7 +162,7 @@ export default function MatrixRain() {
       lastScrollY = window.scrollY;
       lastScrollTime = now;
 
-      const pxPerMs = dy / dt; // ~0.5 gentle, ~2.5+ fast flick
+      const pxPerMs = dy / dt;
       const targetBoost = Math.min(2.2, pxPerMs * 0.85);
       if (targetBoost > velocityBoost) {
         velocityBoost = targetBoost;
@@ -193,6 +207,13 @@ export default function MatrixRain() {
       }
     };
 
+    // Synchronous clear on theme flip so ViewTransition captures a clean canvas
+    const handleThemeChange = (event: Event) => {
+      const nextTheme = (event as CustomEvent<PortfolioTheme>).detail;
+      themeModeRef.current = nextTheme;
+      ctx.clearRect(0, 0, width, height);
+    };
+
     if (!initialPaused && !reducedMotionQuery.matches) {
       startLoop();
     }
@@ -200,6 +221,7 @@ export default function MatrixRain() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("sd:matrix-toggle", handleCustomToggle);
+    window.addEventListener("sd:theme-change", handleThemeChange);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     reducedMotionQuery.addEventListener("change", handleMotionPreferenceChange);
 
@@ -210,6 +232,7 @@ export default function MatrixRain() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("sd:matrix-toggle", handleCustomToggle);
+      window.removeEventListener("sd:theme-change", handleThemeChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       reducedMotionQuery.removeEventListener(
         "change",
@@ -250,11 +273,11 @@ export default function MatrixRain() {
               ? "Enable ambient digital rain background"
               : "Pause ambient digital rain background"
           }
-          className="fixed bottom-5 right-5 z-40 hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-[#0a0a0a]/85 backdrop-blur-md text-[10px] font-mono tracking-[0.16em] uppercase text-muted hover:text-foreground hover:border-muted transition-colors shadow-lg"
+          className="fixed bottom-5 right-5 z-40 hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/80 bg-surface/85 backdrop-blur-md text-[10px] font-mono tracking-[0.16em] uppercase text-muted hover:text-foreground hover:border-muted transition-colors shadow-lg"
         >
           <span
             className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              isPaused ? "bg-zinc-600" : "bg-emerald-400"
+              isPaused ? "bg-zinc-500" : "bg-emerald-500"
             }`}
           />
           <span>Matrix: {isPaused ? "Off" : "Live"}</span>

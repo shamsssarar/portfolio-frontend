@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 export default function NotFound() {
   return (
     <main className="min-h-[80vh] flex items-center justify-center px-6 pt-28 pb-16">
-      <div className="max-w-lg w-full text-center p-10 rounded-2xl border border-border bg-[#0a0a0a]/90 backdrop-blur-md shadow-2xl">
+      <div className="max-w-lg w-full text-center p-10 rounded-2xl border border-border bg-surface/90 backdrop-blur-md shadow-2xl">
         <span className="text-xs font-mono uppercase tracking-widest text-muted">
           Error 404 // Route Unresolved
         </span>
