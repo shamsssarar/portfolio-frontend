@@ -9,6 +9,7 @@ import {
   Download,
   FileText,
   Layers,
+  MousePointer2,
   Navigation,
   Search,
   Sparkles,
@@ -80,6 +81,20 @@ export function CommandPalette() {
       );
       window.dispatchEvent(
         new CustomEvent<boolean>("sd:matrix-toggle", { detail: nextPaused }),
+      );
+    });
+  };
+
+  const handleToggleCursorTrail = () => {
+    runAction(() => {
+      const current = window.sessionStorage.getItem("sd-cursor-trail");
+      const nextEnabled = current === "off";
+      window.sessionStorage.setItem(
+        "sd-cursor-trail",
+        nextEnabled ? "on" : "off",
+      );
+      window.dispatchEvent(
+        new CustomEvent<boolean>("sd:cursor-toggle", { detail: nextEnabled }),
       );
     });
   };
@@ -256,6 +271,20 @@ export function CommandPalette() {
                 </span>
                 <span className="text-[11px] font-mono text-muted/70">
                   Canvas
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value="Toggle Cursor Trail Ribbon Pointer Effect"
+                onSelect={handleToggleCursorTrail}
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-sm text-muted cursor-pointer data-[selected=true]:bg-surface-elevated data-[selected=true]:text-foreground transition-colors"
+              >
+                <span className="flex items-center gap-2.5">
+                  <MousePointer2 size={14} />
+                  <span>Toggle Cursor Trail</span>
+                </span>
+                <span className="text-[11px] font-mono text-muted/70">
+                  Pointer
                 </span>
               </Command.Item>
 

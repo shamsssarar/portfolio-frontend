@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MatrixRain from "@/components/ui/MatrixRain";
+import CursorTrail from "@/components/ui/CursorTrail";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { ResumeViewerModal } from "@/components/ui/RecruiterActions";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
@@ -127,6 +128,7 @@ export default function RootLayout({
           />
 
           <MatrixRain />
+          <CursorTrail />
 
           <div
             aria-hidden="true"
